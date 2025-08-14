@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 94.1%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  /* Financial data table styling */
+  .financial-table {
+    @apply text-sm font-mono;
+  }
+  
+  .financial-table .positive {
+    @apply text-profit;
+  }
+  
+  .financial-table .negative {
+    @apply text-loss;
+  }
+  
+  .financial-table .neutral {
+    @apply text-neutral;
+  }
+
+  /* Risk metrics cards */
+  .risk-card {
+    @apply bg-card rounded-lg border p-6 shadow-sm transition-all hover:shadow-md;
+  }
+  
+  .risk-card-header {
+    @apply flex items-center justify-between pb-2;
+  }
+  
+  .risk-card-title {
+    @apply text-sm font-medium text-muted-foreground;
+  }
+  
+  .risk-card-value {
+    @apply text-2xl font-bold;
+  }
+
+  /* Dashboard layout */
+  .dashboard-nav {
+    @apply fixed left-0 top-0 h-full w-60 border-r bg-card/50 backdrop-blur supports-[backdrop-filter]:bg-card/60;
+  }
+  
+  .dashboard-main {
+    @apply ml-60 min-h-screen;
+  }
+
+  /* Animation utilities */
+  .animate-in {
+    animation: fade-in 0.3s ease-out;
+  }
+  
+  .animate-slide-in {
+    animation: slide-in 0.3s ease-out;
+  }
+
+  /* Loading states */
+  .loading-skeleton {
+    @apply animate-pulse bg-muted rounded;
+  }
+  
+  .loading-shimmer {
+    @apply animate-pulse-slow bg-gradient-to-r from-muted via-muted/50 to-muted;
+  }
+
+  /* Financial number formatting */
+  .currency {
+    @apply font-mono tabular-nums;
+  }
+  
+  .percentage {
+    @apply font-mono tabular-nums;
+  }
+  
+  .basis-points {
+    @apply font-mono tabular-nums text-xs;
+  }
+
+  /* Chart styling */
+  .chart-container {
+    @apply w-full h-64 md:h-80;
+  }
+  
+  .chart-tooltip {
+    @apply bg-popover border rounded-md p-2 text-sm shadow-md;
+  }
+
+  /* Form styling for financial inputs */
+  .financial-input {
+    @apply font-mono tabular-nums text-right;
+  }
+  
+  .strike-input {
+    @apply financial-input;
+  }
+  
+  .quantity-input {
+    @apply financial-input;
+  }
+
+  /* Status indicators */
+  .status-active {
+    @apply bg-profit/10 text-profit border-profit/20;
+  }
+  
+  .status-warning {
+    @apply bg-yellow-500/10 text-yellow-600 border-yellow-500/20;
+  }
+  
+  .status-danger {
+    @apply bg-loss/10 text-loss border-loss/20;
+  }
+  
+  .status-neutral {
+    @apply bg-neutral/10 text-neutral border-neutral/20;
+  }
+
+  /* Barrier proximity indicators */
+  .barrier-safe {
+    @apply text-profit;
+  }
+  
+  .barrier-warning {
+    @apply text-yellow-600;
+  }
+  
+  .barrier-danger {
+    @apply text-loss;
+  }
+
+  /* Greek visualization */
+  .greek-positive {
+    @apply text-profit;
+  }
+  
+  .greek-negative {
+    @apply text-loss;
+  }
+  
+  .greek-neutral {
+    @apply text-muted-foreground;
+  }
+
+  /* Responsive grid layouts */
+  .dashboard-grid {
+    @apply grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4;
+  }
+  
+  .positions-grid {
+    @apply grid gap-4 grid-cols-1 lg:grid-cols-2 xl:grid-cols-3;
+  }
+  
+  .metrics-grid {
+    @apply grid gap-4 grid-cols-2 md:grid-cols-4 lg:grid-cols-6;
+  }
+}
+

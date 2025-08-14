@@ -1,0 +1,12 @@
+ID,Book,Trader,Underlying,ProductType,Quantity,Sign,Strike,Maturity,Premium,PayoffParams,AsOf
+POS001,EQUITY_EXOTICS,JOHN_DOE,SPY,VANILLA_EU,1000,LONG,450,2024-12-20,15.50,,2024-01-15
+POS002,EQUITY_EXOTICS,JANE_SMITH,SPY,BARRIER_UP_AND_OUT,500,LONG,440,2024-12-20,8.25,"{""barriers"":[{""level"":480,""type"":""UP_AND_OUT"",""rebate"":0,""monitoring"":""CONTINUOUS""}]}",2024-01-15
+POS003,RATES_STRUCTURED,BOB_WILSON,AAPL,ASIAN_ARITH_PRICE,2000,SHORT,180,2024-09-15,12.75,"{""averagingType"":""ARITHMETIC"",""averagingWindows"":[{""startDate"":""2024-08-01"",""endDate"":""2024-09-15"",""frequency"":""DAILY""}]}",2024-01-15
+POS004,EQUITY_EXOTICS,ALICE_BROWN,QQQ,BARRIER_DOWN_AND_IN,750,LONG,350,2024-11-30,22.10,"{""barriers"":[{""level"":320,""type"":""DOWN_AND_IN"",""rebate"":5,""monitoring"":""DISCRETE""}]}",2024-01-15
+POS005,FX_STRUCTURED,CHARLIE_DAVIS,EURUSD,AUTOCALLABLE_STANDARD,1000000,LONG,,2025-01-15,0.02,"{""callObservations"":[{""observationDate"":""2024-07-15"",""callLevel"":1.10,""couponRate"":0.08},{""observationDate"":""2024-10-15"",""callLevel"":1.08,""couponRate"":0.08},{""observationDate"":""2025-01-15"",""callLevel"":1.05,""couponRate"":0.08}],""protectionLevel"":0.75}",2024-01-15
+POS006,EQUITY_EXOTICS,DIANA_MILLER,TSLA,LOOKBACK_FLOATING,300,LONG,,2024-08-30,45.00,"{""lookbackType"":""FLOATING_STRIKE"",""extremeType"":""MAX""}",2024-01-15
+POS007,COMMODITY_DESK,FRANK_GARCIA,GLD,VARIANCE_SWAP,100,SHORT,,2024-06-30,0.00,"{""varianceStrike"":0.04,""realizationPeriod"":{""start"":""2024-01-01"",""end"":""2024-06-30""}}",2024-01-15
+POS008,EQUITY_EXOTICS,GRACE_LEE,AAPL,BEST_OF,500,LONG,175,2024-10-18,28.50,"{""basketWeights"":[{""underlying"":""AAPL"",""weight"":0.5},{""underlying"":""MSFT"",""weight"":0.5}]}",2024-01-15
+POS009,RATES_STRUCTURED,HENRY_CLARK,SPY,RANGE_ACCRUAL_NOTE,2000,LONG,,2025-12-20,1000.00,"{""couponSchedule"":[{""paymentDate"":""2024-06-20"",""couponRate"":0.06,""barrierLevel"":420},{""paymentDate"":""2024-12-20"",""couponRate"":0.06,""barrierLevel"":420},{""paymentDate"":""2025-06-20"",""couponRate"":0.06,""barrierLevel"":420},{""paymentDate"":""2025-12-20"",""couponRate"":0.06,""barrierLevel"":420}],""protectionLevel"":0.80}",2024-01-15
+POS010,FX_STRUCTURED,IVY_RODRIGUEZ,GBPUSD,DUAL_CURRENCY_NOTE,500000,LONG,,2024-07-15,0.015,"{""quantoCurrency"":""USD"",""participationRate"":1.2,""protectionLevel"":0.85}",2024-01-15
+

@@ -1,0 +1,35 @@
+{
+  "name": "@exotic/risk-engine",
+  "version": "1.0.0",
+  "description": "Core risk computation engine for exotic options and structured notes",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "lint": "eslint src --ext .ts,.tsx",
+    "test": "vitest",
+    "test:coverage": "vitest --coverage",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@exotic/shared-schemas": "workspace:*",
+    "d3-array": "^3.2.4",
+    "date-fns": "^3.0.6",
+    "simple-statistics": "^7.8.3"
+  },
+  "devDependencies": {
+    "@types/d3-array": "^3.2.1",
+    "@types/node": "^20.10.6",
+    "@vitest/coverage-v8": "^1.1.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3",
+    "vitest": "^1.6.1"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  }
+}
